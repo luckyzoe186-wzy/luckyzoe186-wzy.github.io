@@ -28,71 +28,15 @@ body {
   background: var(--cream);
   line-height: 1.8;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow: hidden;            /* 整个网站就是一屏，不用往下滚 */
 }
 a { color: inherit; }
 img { max-width: 100%; display: block; }
 
-/* ---------- 导航 ---------- */
-.nav {
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 50;
-  display: flex;
-  justify-content: center;
-  gap: clamp(14px, 5vw, 72px);
-  padding: 22px 16px;
-  transition: background .4s, box-shadow .4s, padding .4s;
-}
-.nav.solid {
-  background: rgba(255, 246, 250, .82);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 6px 24px rgba(231, 112, 157, .12);
-  padding: 14px 16px;
-}
-.nav-link {
-  position: relative;
-  text-decoration: none;
-  font-family: var(--title-font);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: #fff;
-  text-shadow: 0 0 10px rgba(255, 200, 230, .45);
-  padding: 4px 2px 4px 18px;
-  transition: color .3s;
-  white-space: nowrap;
-}
-.nav.solid .nav-link { color: var(--ink); text-shadow: none; }
-.nav-link::before {
-  content: "✦";
-  position: absolute;
-  left: 0; top: 50%;
-  transform: translateY(-52%) scale(.7);
-  font-size: 13px;
-  opacity: .55;
-  transition: transform .3s, opacity .3s, color .3s;
-}
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 18px; right: .22em; bottom: -2px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--yellow);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .35s;
-}
-.nav-link:hover::before, .nav-link.active::before { opacity: 1; transform: translateY(-52%) scale(1) rotate(90deg); color: var(--yellow); }
-.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
-
-/* ---------- 首页 · 天空 ---------- */
 .hero {
   position: relative;
   height: 100vh;
+  height: 100dvh;
   min-height: 560px;
   overflow: hidden;
   /* 深色梦幻夜空：越往下越暖，星球后面有一圈粉色的光 */
@@ -342,22 +286,6 @@ img { max-width: 100%; display: block; }
 .spine { font-family: var(--title-font); font-weight: 700; font-size: 17px; letter-spacing: 2px; fill: #fff; text-anchor: middle; dominant-baseline: central; }
 .spine.dark { fill: #b0784a; }
 .mailtext { font-family: var(--title-font); font-weight: 700; font-size: 22px; fill: #fff; text-anchor: middle; letter-spacing: 3px; }
-
-.scroll-hint {
-  position: absolute;
-  left: 50%; bottom: 22px;
-  transform: translateX(-50%);
-  z-index: 7;
-  font-size: 13px;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: #c4628d;
-  text-decoration: none;
-  animation: bob 2.4s ease-in-out infinite;
-  white-space: nowrap;
-}
-.scroll-hint::after { content: " ↓"; }
-@keyframes bob { 50% { translate: 0 6px; } }
 
 /* ---------- 通用板块 ---------- */
 .section {
@@ -666,26 +594,8 @@ img { max-width: 100%; display: block; }
 }
 .stamp img { width: 100%; height: 100%; object-fit: contain; padding: 4px; background: var(--pink-pale); }
 
-/* ---------- 页脚 ---------- */
-.footer {
-  text-align: center;
-  padding: 40px 20px 50px;
-  background: #fff0f6;
-  color: var(--ink-soft);
-  font-size: 14px;
-}
-.footer p { margin: 0 0 6px; }
-.to-top { color: var(--pink-deep); text-decoration: none; font-family: var(--title-font); font-weight: 500; }
-
 /* ---------- 手机 ---------- */
 @media (max-width: 720px) {
-  .nav { justify-content: flex-start; overflow-x: auto; gap: 18px; padding: 16px 18px; scrollbar-width: none; }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav { justify-content: center; gap: 14px; padding: 16px 10px; }
-  .nav.solid { padding: 12px 10px; }
-  .nav-link { font-size: 11px; letter-spacing: .08em; padding-left: 0; }
-  .nav-link::before { display: none; }
-  .nav-link::after { left: 0; right: .08em; }
   .about-card { grid-template-columns: 1fr; }
   .arch { max-width: 260px; margin: 0 auto; }
   .paper { padding: 34px 22px 30px 64px; }
@@ -736,7 +646,7 @@ img { max-width: 100%; display: block; }
 .mw-sign {
   position: absolute;
   left: 50%; bottom: 100%;
-  transform: translate(-50%, -14px);
+  transform: translate(-50%, calc(-14px - var(--sign-lift, 0px)));
   white-space: nowrap;
   font-family: var(--display-font);
   font-style: italic;
@@ -766,7 +676,7 @@ img { max-width: 100%; display: block; }
   max-height: 0;
   transition: opacity .3s, max-height .3s;
 }
-.mw-lm.near .mw-sign { background: rgba(231, 112, 157, .8); transform: translate(-50%, -20px); }
+.mw-lm.near .mw-sign { background: rgba(231, 112, 157, .8); transform: translate(-50%, calc(-20px - var(--sign-lift, 0px))); }
 .mw-lm.near .mw-sign small { opacity: .9; max-height: 20px; }
 
 /* 宇航员 */
@@ -884,9 +794,9 @@ img { max-width: 100%; display: block; }
 
 /* 地标打开的内容卡片 */
 .mw-panel {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 10;
+  z-index: 90;
   display: grid;
   place-items: center;
   padding: 16px;
@@ -902,6 +812,7 @@ img { max-width: 100%; display: block; }
   width: min(1100px, 100%);
   max-height: 88vh;
   overflow: auto;
+  background: var(--cream);
   border-radius: 32px;
   box-shadow: 0 30px 80px rgba(20, 10, 50, .5);
   animation: pop .45s cubic-bezier(.3, 1.5, .5, 1);
@@ -946,3 +857,49 @@ img { max-width: 100%; display: block; }
   100% { transform: translateY(70%) scale(.15); opacity: 0; }
 }
 body.in-moon { overflow: hidden; }
+
+/* ---------- 单页：板块内容平时藏起来，底部一行小字 ---------- */
+.vault[hidden] { display: none; }
+.credit {
+  position: absolute;
+  left: 50%; bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 7;
+  margin: 0;
+  white-space: nowrap;
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: rgba(255, 255, 255, .8);
+  text-shadow: 0 1px 6px rgba(120, 60, 110, .45);
+  pointer-events: none;
+}
+@media (max-width: 720px) { .credit { font-size: 10px; letter-spacing: .02em; } }
+
+/* 星星罐旁边拿魔法棒的我：魔法棒尖上一直往上飘小星星 */
+.mw-npc {
+  position: absolute;
+  left: 0; top: 0;
+  z-index: 2;
+  transform-origin: 50% 100%;
+  will-change: transform;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.mw-npc img { display: block; width: 100%; aspect-ratio: 380 / 524; filter: drop-shadow(0 6px 10px rgba(40, 20, 80, .3)); -webkit-user-drag: none; }
+.mw-npc i {
+  position: absolute;
+  left: 88%; top: 36%;
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--c);
+  text-shadow: 0 0 6px rgba(255, 255, 255, .8);
+  opacity: 0;
+  pointer-events: none;
+  animation: wand-star 2.7s ease-out var(--d) infinite;
+}
+@keyframes wand-star {
+  0% { transform: translate(0, 0) scale(.4) rotate(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(var(--x), -110px) scale(1.1) rotate(180deg); opacity: 0; }
+}

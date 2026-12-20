@@ -1,5 +1,5 @@
 /* =========================================================
-   日记、收藏、来信、导航
+   日记、收藏、来信
    ========================================================= */
 (function () {
   // 想收信的邮箱，换成你自己的
@@ -83,24 +83,6 @@
     const subject = `A letter from ${name}, a visitor to your moon`;
     window.location.href = `mailto:${MY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body + "\n\n—— " + name)}`;
   });
-
-  /* ---------- 导航：滚动变色 + 当前板块高亮 ---------- */
-  const nav = document.getElementById("nav");
-  const links = [...nav.querySelectorAll(".nav-link")];
-  const onScroll = () => nav.classList.toggle("solid", window.scrollY > window.innerHeight * 0.6);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  const secObserver = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        links.forEach((l) => l.classList.toggle("active", l.dataset.sec === e.target.id));
-      }
-    },
-    { rootMargin: "-45% 0px -50% 0px" }
-  );
-  ["home", "about", "diary", "collection", "letters"].forEach((id) => secObserver.observe(document.getElementById(id)));
 
   /* ---------- 滑进来的动画 ---------- */
   const revealObserver = new IntersectionObserver(

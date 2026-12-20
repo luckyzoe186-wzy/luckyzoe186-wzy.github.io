@@ -22,7 +22,7 @@
   const LANDMARKS = [
     { kind: "balloon", section: "about", title: "About me", at: 0.14, lift: 0.75, w: 0.9 },
     { kind: "books", section: "diary", title: "Diary", at: 0.38, lift: 0, w: 1.05 },
-    { kind: "jar", section: "collection", title: "Collection", at: 0.62, lift: 0, w: 0.78 },
+    { kind: "jar", section: "collection", title: "Collection", at: 0.62, lift: 0, w: 0.95 },
     { kind: "mailbox", section: "letters", title: "Letters", at: 0.86, lift: 0, w: 0.95 },
   ];
 
@@ -59,6 +59,16 @@
     world.appendChild(el);
     lm.el = el;
   }
+
+  /* ---------- 星星罐旁边：拿魔法棒的我（assets/img/duck-wand.webp） ---------- */
+  const jarLm = LANDMARKS.find((lm) => lm.kind === "jar");
+  const npc = document.createElement("div");
+  npc.className = "mw-npc";
+  npc.setAttribute("aria-hidden", "true");
+  npc.innerHTML = '<img src="assets/img/duck-wand.webp" alt="" draggable="false">' +
+    ["#ffd95e", "#ffb3cb", "#c9b5ff", "#9ee3c8", "#ffd95e", "#ff9fbf"].map((c, i) => `<i style="--c:${c};--d:${i * 0.45}s;--x:${(i % 3) * 10 - 6}px">★</i>`).join("");
+  npc.addEventListener("click", (e) => { e.stopPropagation(); goTo(jarLm); });
+  world.appendChild(npc);
 
   /* ---------- 屏幕边上的小路标：告诉你左右两边各有什么 ---------- */
   const edges = { left: null, right: null };
@@ -115,7 +125,14 @@
       lm.x = lm.at * C;
       lm.el.style.setProperty("--lm-w", lmBase * lm.w + "px");
     }
-    for (const lm of LANDMARKS) { lm.ew = lm.el.offsetWidth; lm.eh = lm.el.offsetHeight; }
+    for (const lm of LANDMARKS) {
+      lm.ew = lm.el.offsetWidth; lm.eh = lm.el.offsetHeight;
+      // 牌子要高过小人的头，不然站过去会被挡住
+      lm.el.style.setProperty("--sign-lift", Math.max(0, astroH * 1.05 - lm.eh - lm.lift * astroH) + "px");
+    }
+    npc.style.width = astroH * 0.95 * (380 / 524) + "px";
+    npc.nw = npc.offsetWidth; npc.nh = npc.offsetHeight;
+    npc.x = jarLm.x - jarLm.ew * 0.5 - npc.nw * 0.3;
     state.aw = astro.offsetWidth;
     state.ah = astro.offsetHeight;
   }
@@ -260,6 +277,7 @@
     for (const lm of LANDMARKS) {
       place(lm.el, W / 2 + wrap(lm.x - state.cam), lm.ew, lm.eh, lm.lift * astroH, true);
     }
+    place(npc, W / 2 + wrap(npc.x - state.cam), npc.nw, npc.nh, -2, true);
     const sx = W / 2 + wrap(state.x - state.cam);
     place(astro, sx, state.aw, state.ah, state.y - 3, true);
   }
@@ -336,33 +354,39 @@
     } else state.dwell = 0;
   }
 
-  /* ---------- 打开 / 关闭板块卡片：把页面上的板块直接搬进来 ---------- */
-  let placeholder = null;
-  function openLm(lm) {
-    const sec = document.getElementById(lm.section);
-    if (!sec || state.open) return;
-    lm.cool = true;
-    state.open = lm;
-    state.dwell = 0;
-    keys.clear();
-    astro.classList.remove("walking");
-    placeholder = document.createComment("moonwalk");
+  /* ---------- 打开 / 关闭板块卡片：把藏着的板块搬进卡片里 ---------- */
+  // 首页点小物件、月球上走到地标，都用这一个卡片
+  let placeholder = null, returnFocus = null;
+  function openSection(id, from) {
+    const sec = document.getElementById(id);
+    if (!sec || !panel.hidden) return false;
+    placeholder = document.createComment("card");
     sec.before(placeholder);
     slot.appendChild(sec);
     sec.querySelectorAll(".reveal").forEach((e) => e.classList.add("in"));
+    returnFocus = from || null;
     panel.hidden = false;
     card.scrollTop = 0;
     document.getElementById("mwClose").focus({ preventScroll: true });
+    return true;
+  }
+  function openLm(lm) {
+    if (state.open) return;
+    lm.cool = true;
+    state.dwell = 0;
+    keys.clear();
+    astro.classList.remove("walking");
+    if (openSection(lm.section, lm.el)) state.open = lm;
   }
   function closePanel() {
-    if (!state.open) return;
+    if (panel.hidden) return;
     const sec = slot.firstElementChild;
     if (sec && placeholder) placeholder.replaceWith(sec);
     placeholder = null;
     panel.hidden = true;
-    const lm = state.open;
     state.open = null;
-    lm.el.focus({ preventScroll: true });
+    if (returnFocus) returnFocus.focus({ preventScroll: true });
+    returnFocus = null;
   }
   document.getElementById("mwClose").addEventListener("click", closePanel);
   panel.addEventListener("click", (e) => { if (e.target === panel) closePanel(); });
@@ -422,11 +446,14 @@
   /* ---------- 键盘和点击 ---------- */
   const KEYMAP = { ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right" };
   window.addEventListener("keydown", (e) => {
-    if (!state.running) return;
     const reader = document.getElementById("reader");
     if (reader && !reader.hidden) return;         // 日记阅读弹窗开着时，Esc 只关弹窗
-    if (e.key === "Escape") { e.preventDefault(); state.open ? closePanel() : exit(); return; }
-    if (state.open) return;                       // 卡片打开时，方向键用来滚动卡片
+    if (!panel.hidden) {                          // 卡片打开时：Esc 关卡片，方向键用来滚动卡片
+      if (e.key === "Escape") { e.preventDefault(); closePanel(); }
+      return;
+    }
+    if (!state.running) return;
+    if (e.key === "Escape") { e.preventDefault(); exit(); return; }
     if (e.target.closest && e.target.closest("input, textarea")) return;
     if (KEYMAP[e.key]) { e.preventDefault(); keys.add(KEYMAP[e.key]); fadeHint(); }
     else if (["ArrowUp", "w", "W", " "].includes(e.key)) {
@@ -449,5 +476,12 @@
   });
   window.addEventListener("resize", () => { if (state.running) resize(); });
 
-  window.MoonWalk = { enter, exit };
+  document.querySelectorAll(".hero .orbit").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      openSection(a.getAttribute("href").slice(1), a);
+    });
+  });
+
+  window.MoonWalk = { enter, exit, openSection };
 })();

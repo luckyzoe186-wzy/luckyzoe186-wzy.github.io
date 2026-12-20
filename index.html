@@ -9,18 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=walk3" />
+  <link rel="stylesheet" href="css/style.css?v=one3" />
 </head>
 <body>
-
-  <!-- ===== 顶部导航 ===== -->
-  <nav class="nav" id="nav">
-    <a href="#home" class="nav-link active" data-sec="home">Home</a>
-    <a href="#about" class="nav-link" data-sec="about">About</a>
-    <a href="#diary" class="nav-link" data-sec="diary">Diary</a>
-    <a href="#collection" class="nav-link" data-sec="collection">Collection</a>
-    <a href="#letters" class="nav-link" data-sec="letters">Letters</a>
-  </nav>
 
   <!-- ===== 首页：粉色星球 ===== -->
   <!-- 天空风格：class 里写 sunset 是日落，删掉 sunset 就是夜空 -->
@@ -65,9 +56,9 @@
 
 
     <!-- 站在星球上的我 -->
-    <button class="me" id="me" data-angle="0" data-lift="-0.012" aria-label="Jump into the moon and explore">
+    <button class="me" id="me" data-angle="0" data-lift="0.01" aria-label="Jump into the moon and explore">
       <span class="bubble" id="bubble">Tap me to explore my moon!</span>
-      <img src="assets/img/me-dark.png" alt="Me, hugging my kitty" />
+      <img src="assets/img/duck-star.webp" alt="Me in my duck hat, reaching for a star" />
     </button>
 
     <!-- 热气球 → 关于我 -->
@@ -211,10 +202,11 @@
       <span class="tag">Letters</span>
     </a>
 
-    <a href="#about" class="scroll-hint">scroll down to explore</a>
+    <p class="credit">© 2026 Zoe's Pink Moon · made with a little pink and lots of stars</p>
   </header>
 
-  <main>
+  <!-- 四个板块的内容都放在这里，平时藏着；点首页的小物件或在月球上走到地标时，会弹出卡片显示 -->
+  <main class="vault" id="vault" hidden>
     <!-- ===== 关于我 ===== -->
     <section class="section about" id="about">
       <div class="sec-head reveal">
@@ -285,11 +277,6 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <p>© 2026 Zoe's Pink Moon · made with a little pink and lots of stars</p>
-    <a href="#home" class="to-top">Back to the moon ↑</a>
-  </footer>
-
   <!-- 日记阅读弹窗 -->
   <div class="reader" id="reader" hidden>
     <article class="reader-card" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
@@ -307,18 +294,19 @@
     <button type="button" class="mw-back" id="mwBack">← Back to orbit</button>
     <p class="mw-hint" id="mwHint"></p>
     <button type="button" class="mw-hop" id="mwHop" aria-label="Hop">Hop</button>
-    <div class="mw-panel" id="mwPanel" hidden>
-      <div class="mw-card" role="dialog" aria-modal="true">
-        <button type="button" class="mw-close" id="mwClose" aria-label="Close">×</button>
-        <div id="mwSlot"></div>
-      </div>
+  </div>
+  <!-- 板块卡片（首页和月球上共用） -->
+  <div class="mw-panel" id="mwPanel" hidden>
+    <div class="mw-card" role="dialog" aria-modal="true">
+      <button type="button" class="mw-close" id="mwClose" aria-label="Close">×</button>
+      <div id="mwSlot"></div>
     </div>
   </div>
   <div class="mw-flash" id="mwFlash" aria-hidden="true"></div>
 
-  <script src="js/content.js?v=walk3"></script>
-  <script src="js/planet.js?v=walk3"></script>
-  <script src="js/main.js?v=walk3"></script>
-  <script src="js/moonwalk.js?v=walk3"></script>
+  <script src="js/content.js?v=one3"></script>
+  <script src="js/planet.js?v=one3"></script>
+  <script src="js/main.js?v=one3"></script>
+  <script src="js/moonwalk.js?v=one3"></script>
 </body>
 </html>

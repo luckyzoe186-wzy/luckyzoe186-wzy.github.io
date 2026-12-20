@@ -11,7 +11,7 @@ Plain HTML, CSS and JavaScript. No build step and nothing to install; GitHub Pag
 | What | File |
 | --- | --- |
 | Diary posts and collection cards | `js/content.js` |
-| About text, page title, footer | `index.html` |
+| About text, page title, bottom credit line | `index.html` |
 | Email address that letters go to | `MY_EMAIL` at the top of `js/main.js` |
 | Colors and fonts (headings: Cormorant Garamond Italic, small text: Nunito) | `:root` at the top of `css/style.css` |
 | Sky style (remove `sunset` from `<header class="hero sunset">` for the night sky) | `index.html` |
@@ -23,7 +23,7 @@ After changing CSS or JS, bump the `?v=` tag on the `<link>` and `<script>` line
 ## Assets
 
 - `assets/raw/`: original artwork and backgrounds
-- `assets/img/`: characters cut out on a transparent background (`me-dark.png`, `me-blonde.png`)
+- `assets/img/`: characters cut out on a transparent background (`duck-star.webp` on the homepage, `astro-me.webp` walking on the moon, `duck-wand.webp` by the star jar, `me-blonde.png`)
 
 ## Preview locally
 

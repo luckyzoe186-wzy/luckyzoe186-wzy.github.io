@@ -237,7 +237,7 @@
     s.setProperty("--mail-w", R * SIZE.mailbox[i] + "px");
     s.setProperty("--balloon-w", R * SIZE.balloon[i] + "px");
     const meH = mobile ? H * 0.26 : Math.min(H * 0.34, R * 0.58);
-    s.setProperty("--me-w", meH * (726 / 947) + "px");
+    s.setProperty("--me-w", meH * (460 / 685) + "px");
 
     draw();
     layout();
