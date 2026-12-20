@@ -433,7 +433,7 @@ img { max-width: 100%; display: block; }
   background: var(--pink);
   border-radius: 999px;
   padding: 1px 12px;
-  min-width: 104px;
+  min-width: 124px;
   text-align: center;
 }
 .tags { display: flex; flex-wrap: wrap; gap: 10px; }
