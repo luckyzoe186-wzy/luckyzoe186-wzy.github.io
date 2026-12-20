@@ -1,4 +1,4 @@
-# Zoe 的粉色星球
+# Zoe's pink moon
 
 纯 HTML / CSS / JS 的个人博客，不需要安装任何东西，可以直接放到 GitHub Pages 上。
 
