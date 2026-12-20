@@ -779,26 +779,18 @@ img { max-width: 100%; display: block; }
   will-change: transform;
   pointer-events: none;
 }
-.mw-astro svg { width: 100%; height: auto; display: block; overflow: visible; filter: drop-shadow(0 8px 10px rgba(40, 20, 80, .35)); }
-.mw-astro .body { transform-origin: 60px 150px; }
-.mw-astro.left .flipper { transform: scaleX(-1); transform-origin: 60px 0; }
-.mw-astro .leg-l { transform-origin: 48px 124px; }
-.mw-astro .leg-r { transform-origin: 72px 124px; }
-.mw-astro .arm-l { transform-origin: 34px 86px; }
-.mw-astro .arm-r { transform-origin: 86px 86px; }
-.mw-astro.walking .leg-l { animation: swing .55s ease-in-out infinite alternate; }
-.mw-astro.walking .leg-r { animation: swing .55s ease-in-out infinite alternate-reverse; }
-.mw-astro.walking .arm-l { animation: swing-arm .55s ease-in-out infinite alternate-reverse; }
-.mw-astro.walking .arm-r { animation: swing-arm .55s ease-in-out infinite alternate; }
-.mw-astro.walking .body { animation: bounce .275s ease-in-out infinite alternate; }
-.mw-astro.air .leg-l { transform: rotate(18deg); }
-.mw-astro.air .leg-r { transform: rotate(-12deg); }
-.mw-astro.air .arm-l { transform: rotate(40deg); }
-.mw-astro.air .arm-r { transform: rotate(-40deg); }
-.mw-astro .antenna-star { transform-origin: 60px -6px; animation: twinkle 2.4s ease-in-out infinite; }
-@keyframes swing { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
-@keyframes swing-arm { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
-@keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+.mw-astro .flipper, .mw-astro .body { transform-origin: 50% 100%; }
+.mw-astro img { display: block; width: 100%; aspect-ratio: 420 / 600; filter: drop-shadow(0 6px 10px rgba(40, 20, 80, .3)); -webkit-user-drag: none; }
+.mw-astro.left .flipper { transform: scaleX(-1); }
+.mw-astro .body { animation: idle-float 3.2s ease-in-out infinite; }
+.mw-astro.walking .body { animation: waddle .5s ease-in-out infinite alternate; }
+.mw-astro.air .body { animation: none; transform: rotate(-6deg) scale(1.03, .98); transition: transform .3s; }
+@keyframes idle-float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-5px) rotate(1.5deg); } }
+@keyframes waddle {
+  0% { transform: rotate(-7deg) translateY(0); }
+  50% { transform: rotate(0deg) translateY(-9px); }
+  100% { transform: rotate(7deg) translateY(0); }
+}
 
 /* 落地扬起的灰 */
 .mw-dust {

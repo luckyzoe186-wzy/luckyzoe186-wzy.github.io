@@ -37,47 +37,8 @@
   /* ---------- 宇航员 ---------- */
   const astro = document.createElement("div");
   astro.className = "mw-astro";
-  astro.innerHTML = `
-    <svg viewBox="-10 -22 140 192" aria-hidden="true">
-      <defs>
-        <clipPath id="astroVisor"><circle cx="60" cy="46" r="31"/></clipPath>
-        <radialGradient id="astroSuit" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3e6f3"/></radialGradient>
-      </defs>
-      <g class="flipper"><g class="body">
-        <line x1="60" y1="8" x2="60" y2="-6" stroke="#5d4c94" stroke-width="2.5"/>
-        <path class="antenna-star" d="M60 -16Q60 -8 68 -8Q60 -8 60 0Q60 -8 52 -8Q60 -8 60 -16Z" fill="#ffd95e" stroke="#e0b23c" stroke-width="1"/>
-        <rect x="22" y="70" width="76" height="58" rx="16" fill="#e7dcf7" stroke="#5d4c94" stroke-width="2.5"/>
-        <g class="leg-l">
-          <rect x="38" y="114" width="22" height="40" rx="10" fill="url(#astroSuit)" stroke="#5d4c94" stroke-width="2.5"/>
-          <rect x="33" y="147" width="30" height="20" rx="9" fill="#f6a8c4" stroke="#5d4c94" stroke-width="2.5"/>
-        </g>
-        <g class="leg-r">
-          <rect x="60" y="114" width="22" height="40" rx="10" fill="url(#astroSuit)" stroke="#5d4c94" stroke-width="2.5"/>
-          <rect x="57" y="147" width="30" height="20" rx="9" fill="#f6a8c4" stroke="#5d4c94" stroke-width="2.5"/>
-        </g>
-        <g class="arm-l">
-          <rect x="16" y="80" width="20" height="42" rx="10" fill="url(#astroSuit)" stroke="#5d4c94" stroke-width="2.5"/>
-          <circle cx="26" cy="124" r="9" fill="#f6a8c4" stroke="#5d4c94" stroke-width="2.5"/>
-        </g>
-        <rect x="30" y="72" width="60" height="58" rx="24" fill="url(#astroSuit)" stroke="#5d4c94" stroke-width="2.5"/>
-        <path d="M35 120H85" stroke="#cdbbeb" stroke-width="4" stroke-linecap="round"/>
-        <rect x="45" y="88" width="30" height="21" rx="6" fill="#fde2ee" stroke="#5d4c94" stroke-width="2"/>
-        <path d="M60 104c-5-4-9-7-9-10a4 4 0 0 1 9-1 4 4 0 0 1 9 1c0 3-4 6-9 10z" fill="#f47ea6"/>
-        <circle cx="38" cy="98" r="3" fill="#9fe0c6"/><circle cx="82" cy="98" r="3" fill="#ffd95e"/>
-        <g class="arm-r">
-          <rect x="84" y="80" width="20" height="42" rx="10" fill="url(#astroSuit)" stroke="#5d4c94" stroke-width="2.5"/>
-          <circle cx="94" cy="124" r="9" fill="#f6a8c4" stroke="#5d4c94" stroke-width="2.5"/>
-        </g>
-        <circle cx="19" cy="46" r="7" fill="#f6a8c4" stroke="#5d4c94" stroke-width="2.5"/>
-        <circle cx="101" cy="46" r="7" fill="#f6a8c4" stroke="#5d4c94" stroke-width="2.5"/>
-        <circle cx="60" cy="46" r="40" fill="url(#astroSuit)" stroke="#5d4c94" stroke-width="3"/>
-        <circle cx="60" cy="46" r="32" fill="#3a3168" stroke="#5d4c94" stroke-width="2"/>
-        <image href="assets/img/me-dark.png" x="10" y="-9" width="102" height="133" clip-path="url(#astroVisor)"/>
-        <circle cx="60" cy="46" r="31" fill="rgba(205, 185, 255, .16)"/>
-        <path d="M37 34Q44 20 60 17" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".75"/>
-        <circle cx="82" cy="60" r="2.5" fill="#fff" opacity=".7"/>
-      </g></g>
-    </svg>`;
+  // 小人用的是 Zoe 自己的插画（assets/img/astro-me.webp），整只一起摇摇摆摆地走
+  astro.innerHTML = `<div class="flipper"><div class="body"><img src="assets/img/astro-me.webp" alt="" draggable="false"></div></div>`;
   world.appendChild(astro);
 
   /* ---------- 地标：直接复用首页上的那几个小物件 ---------- */
@@ -147,8 +108,8 @@
     baseY = H * (W < 720 ? 0.64 : 0.7);
     K = 0.55 / Math.max(W, 1);
     C = Math.max(3400, W * 2.8);
-    astroH = clamp(H * (W < 720 ? 0.16 : 0.2), 105, 175);
-    root.style.setProperty("--astro-w", (astroH * 140) / 192 + "px");
+    astroH = clamp(H * (W < 720 ? 0.2 : 0.25), 120, 210);
+    root.style.setProperty("--astro-w", astroH * 0.7 + "px");
     const lmBase = clamp(W * 0.12, 92, 170);
     for (const lm of LANDMARKS) {
       lm.x = lm.at * C;
@@ -273,6 +234,12 @@
     ctx.globalAlpha = 1;
     ctx.restore();
 
+    // 小人脚下的影子（跳起来时变小变淡）
+    const asx = W / 2 + wrap(state.x - cam);
+    const shrink = 1 / (1 + state.y / 120);
+    ctx.fillStyle = `rgba(93, 60, 140, ${0.28 * shrink})`;
+    ctx.beginPath(); ctx.ellipse(asx, gy(asx) + 2, astroH * 0.24 * shrink, astroH * 0.045 * shrink, 0, 0, Math.PI * 2); ctx.fill();
+
     // 地平线描边 + 一道亮边
     ctx.beginPath();
     for (let sx = 0; sx <= W + 8; sx += 8) ctx[sx ? "lineTo" : "moveTo"](sx, gy(sx));
@@ -294,7 +261,7 @@
       place(lm.el, W / 2 + wrap(lm.x - state.cam), lm.ew, lm.eh, lm.lift * astroH, true);
     }
     const sx = W / 2 + wrap(state.x - state.cam);
-    place(astro, sx, state.aw, state.ah, state.y - state.ah * 0.02, true);
+    place(astro, sx, state.aw, state.ah, state.y - 3, true);
   }
 
   /* ---------- 走路 / 跳 ---------- */
