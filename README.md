@@ -1,26 +1,38 @@
 # Zoe's pink moon
 
-纯 HTML / CSS / JS 的个人博客，不需要安装任何东西，可以直接放到 GitHub Pages 上。
+My little personal site: a slowly spinning pink-and-lavender moon under a soft sunset sky, with a diary, a collection of favorite things, and a mailbox for letters.
 
-## 改哪里
+**Live:** https://luckyzoe186-wzy.github.io
 
-| 想改的东西 | 文件 |
+Plain HTML, CSS and JavaScript. No build step and nothing to install; GitHub Pages serves the files as they are.
+
+## Where to edit
+
+| What | File |
 | --- | --- |
-| 日记、收藏的内容 | `js/content.js` |
-| 关于我、标题、页脚的文字 | `index.html` |
-| 收信邮箱 | `js/main.js` 顶部的 `MY_EMAIL` |
-| 颜色、字体（大标题 Cormorant Italic，小字 Nunito） | `css/style.css` 顶部的 `:root` |
-| 星球上小物件的位置和大小 | `index.html` 里的 `data-angle` / `data-lift`，以及 `js/planet.js` 顶部的 `SIZE`、`MOBILE` |
+| Diary posts and collection cards | `js/content.js` |
+| About text, page title, footer | `index.html` |
+| Email address that letters go to | `MY_EMAIL` at the top of `js/main.js` |
+| Colors and fonts (headings: Cormorant Garamond Italic, small text: Nunito) | `:root` at the top of `css/style.css` |
+| Sky style (remove `sunset` from `<header class="hero sunset">` for the night sky) | `index.html` |
+| Position and size of the objects on the moon | `data-angle` / `data-lift` in `index.html`, and `SIZE` / `MOBILE` at the top of `js/planet.js` |
+| The moon itself (colors, craters, sparkles) | `draw()` in `js/planet.js` |
 
-## 素材
+After changing CSS or JS, bump the `?v=` tag on the `<link>` and `<script>` lines in `index.html` so browsers load the new files instead of a cached copy.
 
-- `assets/raw/`：原始素材
-- `assets/img/`：抠好的透明背景人物（`me-dark.png`、`me-blonde.png`）
+## Assets
 
-## 本地预览
+- `assets/raw/`: original artwork and backgrounds
+- `assets/img/`: characters cut out on a transparent background (`me-dark.png`, `me-blonde.png`)
+
+## Preview locally
 
 ```bash
 python3 -m http.server 8765 --directory ~/Developer/personal-website
 ```
 
-然后在浏览器打开 http://localhost:8765 。
+Then open http://localhost:8765 in a browser.
+
+## Publish
+
+Push to `main`. GitHub Pages rebuilds the live site, usually within a minute or two.
