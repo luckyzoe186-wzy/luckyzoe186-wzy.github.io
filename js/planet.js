@@ -281,21 +281,20 @@
     setTimeout(() => s.remove(), 1500);
   }
 
-  /* ---------- 点我打招呼 ---------- */
+  /* ---------- 点我：跳进月亮里（场景在 moonwalk.js） ---------- */
   const bubble = document.getElementById("bubble");
-  const LINES = ["Welcome to my moon!", "This kitty still needs a name...", "Tap the things around me!", "Have a lovely day!", "Want to write me a letter?"];
-  let line = 0, bubbleTimer;
-  me.addEventListener("click", () => {
-    bubble.textContent = LINES[line++ % LINES.length];
+  let bubbleTimer;
+  const showBubble = (ms) => {
     bubble.classList.add("show");
-    me.classList.remove("jump"); void me.offsetWidth; me.classList.add("jump");
     clearTimeout(bubbleTimer);
-    bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 2600);
+    bubbleTimer = setTimeout(() => bubble.classList.remove("show"), ms);
+  };
+  me.addEventListener("click", () => {
+    bubble.classList.remove("show");
+    if (window.MoonWalk) window.MoonWalk.enter();
   });
-  setTimeout(() => {
-    bubble.classList.add("show");
-    bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 3200);
-  }, 1200);
+  me.addEventListener("pointerenter", () => showBubble(2400));
+  setTimeout(() => showBubble(3600), 1200);
 
   /* ---------- 动画循环 ---------- */
   let visible = true, last = performance.now();

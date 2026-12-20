@@ -701,3 +701,256 @@ img { max-width: 100%; display: block; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* =========================================================
+   月球漫步场景（js/moonwalk.js）
+   ========================================================= */
+.moonwalk {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  background: #1d1d4a;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: pointer;
+}
+.moonwalk[hidden] { display: none; }
+#mwCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mw-world { position: absolute; inset: 0; pointer-events: none; }
+
+/* 地标 */
+.mw-lm {
+  position: absolute;
+  left: 0; top: 0;
+  width: var(--lm-w, 150px);
+  transform-origin: 50% 100%;
+  pointer-events: auto;
+  cursor: pointer;
+  will-change: transform;
+}
+.mw-lm svg { width: 100%; height: auto; display: block; overflow: visible; filter: drop-shadow(0 10px 14px rgba(40, 20, 80, .35)); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 50% 100%; }
+.mw-lm:hover svg, .mw-lm.near svg { transform: scale(1.08) translateY(-4px); }
+.mw-lm.balloon svg { animation: float 6s ease-in-out infinite; }
+.mw-sign {
+  position: absolute;
+  left: 50%; bottom: 100%;
+  transform: translate(-50%, -14px);
+  white-space: nowrap;
+  font-family: var(--display-font);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1;
+  color: #fff;
+  padding: 8px 18px 10px;
+  border-radius: 999px;
+  background: rgba(93, 76, 148, .55);
+  border: 1.5px solid rgba(255, 255, 255, .55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 0 18px rgba(255, 190, 230, .35);
+  transition: background .3s, transform .3s;
+}
+.mw-sign small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--body-font);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  opacity: 0;
+  max-height: 0;
+  transition: opacity .3s, max-height .3s;
+}
+.mw-lm.near .mw-sign { background: rgba(231, 112, 157, .8); transform: translate(-50%, -20px); }
+.mw-lm.near .mw-sign small { opacity: .9; max-height: 20px; }
+
+/* 宇航员 */
+.mw-astro {
+  position: absolute;
+  left: 0; top: 0;
+  width: var(--astro-w, 110px);
+  transform-origin: 50% 100%;
+  z-index: 3;
+  will-change: transform;
+  pointer-events: none;
+}
+.mw-astro svg { width: 100%; height: auto; display: block; overflow: visible; filter: drop-shadow(0 8px 10px rgba(40, 20, 80, .35)); }
+.mw-astro .body { transform-origin: 60px 150px; }
+.mw-astro.left .flipper { transform: scaleX(-1); transform-origin: 60px 0; }
+.mw-astro .leg-l { transform-origin: 48px 124px; }
+.mw-astro .leg-r { transform-origin: 72px 124px; }
+.mw-astro .arm-l { transform-origin: 34px 86px; }
+.mw-astro .arm-r { transform-origin: 86px 86px; }
+.mw-astro.walking .leg-l { animation: swing .55s ease-in-out infinite alternate; }
+.mw-astro.walking .leg-r { animation: swing .55s ease-in-out infinite alternate-reverse; }
+.mw-astro.walking .arm-l { animation: swing-arm .55s ease-in-out infinite alternate-reverse; }
+.mw-astro.walking .arm-r { animation: swing-arm .55s ease-in-out infinite alternate; }
+.mw-astro.walking .body { animation: bounce .275s ease-in-out infinite alternate; }
+.mw-astro.air .leg-l { transform: rotate(18deg); }
+.mw-astro.air .leg-r { transform: rotate(-12deg); }
+.mw-astro.air .arm-l { transform: rotate(40deg); }
+.mw-astro.air .arm-r { transform: rotate(-40deg); }
+.mw-astro .antenna-star { transform-origin: 60px -6px; animation: twinkle 2.4s ease-in-out infinite; }
+@keyframes swing { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes swing-arm { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
+@keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+
+/* 落地扬起的灰 */
+.mw-dust {
+  position: absolute;
+  width: 14px; height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: rgba(255, 228, 238, .85);
+  z-index: 2;
+  pointer-events: none;
+  animation: dust .8s ease-out forwards;
+}
+@keyframes dust {
+  from { transform: translate(0, 0) scale(.4); opacity: .9; }
+  to { transform: translate(var(--dx), -18px) scale(1.6); opacity: 0; }
+}
+
+/* 按钮和提示 */
+.mw-back {
+  position: absolute;
+  left: 18px; top: 16px;
+  z-index: 5;
+  font: 600 14px var(--body-font);
+  letter-spacing: .06em;
+  color: #fff;
+  background: rgba(255, 255, 255, .14);
+  border: 1.5px solid rgba(255, 255, 255, .45);
+  border-radius: 999px;
+  padding: 8px 18px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+.mw-back:hover { background: rgba(255, 255, 255, .26); }
+.mw-hint {
+  position: absolute;
+  left: 50%; bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 5;
+  margin: 0;
+  white-space: nowrap;
+  font: 600 12px var(--body-font);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .85);
+  text-shadow: 0 1px 8px rgba(60, 30, 90, .6);
+  pointer-events: none;
+  transition: opacity .6s;
+}
+@media (max-width: 720px) {
+  .mw-hint { white-space: normal; width: 86%; text-align: center; line-height: 1.6; bottom: 14px; }
+  .mw-hop { bottom: 84px; }
+}
+.mw-edge {
+  position: absolute;
+  top: 46%;
+  z-index: 5;
+  font: italic 600 18px var(--display-font);
+  color: #fff;
+  padding: 6px 14px 8px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, .5);
+  background: rgba(93, 76, 148, .5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s;
+}
+.mw-edge.left { left: 12px; }
+.mw-edge.right { right: 12px; }
+.mw-edge.show { opacity: .85; pointer-events: auto; }
+.mw-edge.show:hover { opacity: 1; background: rgba(231, 112, 157, .7); }
+.mw-hop {
+  display: none;
+  position: absolute;
+  right: 18px; bottom: 56px;
+  z-index: 5;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .6);
+  background: rgba(231, 112, 157, .7);
+  color: #fff;
+  font: 700 13px var(--body-font);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 18px rgba(40, 20, 80, .35);
+}
+@media (pointer: coarse) { .mw-hop { display: block; } }
+
+/* 地标打开的内容卡片 */
+.mw-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(30, 22, 60, .45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  cursor: default;
+  animation: fade .3s ease;
+}
+.mw-panel[hidden] { display: none; }
+.mw-card {
+  position: relative;
+  width: min(1100px, 100%);
+  max-height: 88vh;
+  overflow: auto;
+  border-radius: 32px;
+  box-shadow: 0 30px 80px rgba(20, 10, 50, .5);
+  animation: pop .45s cubic-bezier(.3, 1.5, .5, 1);
+  user-select: text;
+  -webkit-user-select: text;
+  touch-action: auto;
+}
+.mw-card .section { padding: 56px clamp(16px, 4vw, 48px) 48px; }
+.mw-close {
+  position: sticky;
+  float: right;
+  top: 14px;
+  margin: 14px 14px -52px 0;
+  z-index: 3;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, .92);
+  color: var(--pink-deep);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(80, 40, 100, .2);
+}
+
+/* 跳进月亮的转场 */
+.mw-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 60%, #fff 0%, #ffe3ef 35%, #e5c9ff 70%, #b9a3e6 100%);
+  transition: opacity .45s ease;
+}
+.mw-flash.on { opacity: 1; }
+.me.dive { pointer-events: none; }
+.me.dive img { animation: dive .9s cubic-bezier(.5, 0, .7, .4) forwards; }
+@keyframes dive {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  30% { transform: translateY(-22%) scale(1.04, .96); opacity: 1; }
+  100% { transform: translateY(70%) scale(.15); opacity: 0; }
+}
+body.in-moon { overflow: hidden; }
