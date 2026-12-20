@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zoe's Pink Moon</title>
+  <meta name="description" content="A colorful little moon of my own: diary, favorite things and daydreams." />
+  <link rel="icon" href="assets/img/me-dark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=notitle1" />
+</head>
+<body>
+
+  <!-- ===== 顶部导航 ===== -->
+  <nav class="nav" id="nav">
+    <a href="#home" class="nav-link active" data-sec="home">Home</a>
+    <a href="#about" class="nav-link" data-sec="about">About</a>
+    <a href="#diary" class="nav-link" data-sec="diary">Diary</a>
+    <a href="#collection" class="nav-link" data-sec="collection">Collection</a>
+    <a href="#letters" class="nav-link" data-sec="letters">Letters</a>
+  </nav>
+
+  <!-- ===== 首页：粉色星球 ===== -->
+  <!-- 天空风格：class 里写 sunset 是日落，删掉 sunset 就是夜空 -->
+  <header class="hero sunset" id="home">
+    <div class="sky" id="sky" aria-hidden="true">
+      <span class="nebula n1"></span><span class="nebula n2"></span><span class="nebula n3"></span>
+      <span class="milky"></span>
+      <span class="sun"></span>
+      <!-- 天上的小星球（带环） -->
+      <span class="mini-planet">
+        <svg viewBox="0 0 220 150">
+          <defs>
+            <radialGradient id="mpBody" cx=".34" cy=".3" r=".8">
+              <stop offset="0" stop-color="#fdeaf0"/><stop offset=".5" stop-color="#ecc6dc"/><stop offset="1" stop-color="#ab9cdb"/>
+            </radialGradient>
+            <clipPath id="mpClip"><circle cx="110" cy="75" r="50"/></clipPath>
+            <clipPath id="mpFront"><rect x="0" y="75" width="220" height="80"/></clipPath>
+          </defs>
+          <g transform="rotate(-16 110 75)">
+            <ellipse cx="110" cy="75" rx="98" ry="22" fill="none" stroke="#7a73b6" stroke-width="13"/>
+            <ellipse cx="110" cy="75" rx="98" ry="22" fill="none" stroke="#d6d0f3" stroke-width="9"/>
+          </g>
+          <circle cx="110" cy="75" r="50" fill="url(#mpBody)"/>
+          <g clip-path="url(#mpClip)" fill="none" stroke-linecap="round">
+            <path d="M58 56Q88 46 112 58T164 54" stroke="#f6d3df" stroke-width="7"/>
+            <path d="M60 72Q92 64 120 76T166 74" stroke="#d9b3d4" stroke-width="5" opacity=".8"/>
+            <path d="M66 92Q96 86 118 96T162 92" stroke="#c4b2e6" stroke-width="6" opacity=".7"/>
+            <circle cx="130" cy="64" r="5" fill="#e3b6cd" stroke="none"/>
+          </g>
+          <circle cx="110" cy="75" r="50" fill="none" stroke="#7a73b6" stroke-width="3"/>
+          <g transform="rotate(-16 110 75)" clip-path="url(#mpFront)">
+            <ellipse cx="110" cy="75" rx="98" ry="22" fill="none" stroke="#7a73b6" stroke-width="13"/>
+            <ellipse cx="110" cy="75" rx="98" ry="22" fill="none" stroke="#e4dffa" stroke-width="9"/>
+            <ellipse cx="110" cy="75" rx="98" ry="22" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 18" opacity=".8"/>
+          </g>
+        </svg>
+      </span>
+      <span class="streak k1"></span><span class="streak k2"></span><span class="streak k3"></span><span class="streak k4"></span>
+      <span class="stars s1"></span><span class="stars s2"></span><span class="stars s3"></span>
+    </div>
+    <canvas id="planet" aria-hidden="true"></canvas>
+
+
+    <!-- 站在星球上的我 -->
+    <button class="me" id="me" data-angle="0" data-lift="-0.012" aria-label="Say hi to me">
+      <span class="bubble" id="bubble">Welcome to my moon!</span>
+      <img src="assets/img/me-dark.png" alt="Me, hugging my kitty" />
+    </button>
+
+    <!-- 热气球 → 关于我 -->
+    <a href="#about" class="orbit balloon" data-angle="34" data-lift="0.5" data-free>
+      <svg viewBox="0 0 200 290" aria-hidden="true">
+        <defs>
+          <clipPath id="env"><path d="M100 8C162 8 192 58 186 110C180 160 132 188 120 206H80C68 188 20 160 14 110C8 58 38 8 100 8Z"/></clipPath>
+          <radialGradient id="envShade" cx=".32" cy=".28" r=".85">
+            <stop offset="0" stop-color="#fff" stop-opacity=".75"/>
+            <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+            <stop offset="1" stop-color="#b4567e" stop-opacity=".38"/>
+          </radialGradient>
+          <linearGradient id="basket" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#e9b98a"/><stop offset="1" stop-color="#b9805a"/>
+          </linearGradient>
+        </defs>
+        <g clip-path="url(#env)">
+          <rect width="200" height="210" fill="#fff4e4"/>
+          <ellipse cx="100" cy="105" rx="78" ry="140" fill="#f79bbd"/>
+          <ellipse cx="100" cy="105" rx="52" ry="140" fill="#fff4e4"/>
+          <ellipse cx="100" cy="105" rx="26" ry="140" fill="#f79bbd"/>
+          <ellipse cx="100" cy="105" rx="8" ry="140" fill="#fff4e4"/>
+          <rect width="200" height="210" fill="url(#envShade)"/>
+        </g>
+        <path d="M82 206Q100 214 118 206" stroke="#d9a66b" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g stroke="#c08a5e" stroke-width="2">
+          <line x1="82" y1="208" x2="72" y2="240"/><line x1="118" y1="208" x2="128" y2="240"/>
+        </g>
+        <image href="assets/img/me-blonde.png" x="68" y="186" width="64" height="88"/>
+        <path d="M64 240H136L130 280Q100 288 70 280Z" fill="url(#basket)"/>
+        <g stroke="#a26b45" stroke-width="1.6" opacity=".7" fill="none">
+          <path d="M66 252H134M68 264H132M70 275H130"/>
+          <path d="M80 241V283M92 241V285M104 241V285M116 241V284M126 241V282"/>
+        </g>
+        <rect x="60" y="236" width="80" height="8" rx="4" fill="#f2c28f"/>
+      </svg>
+      <span class="tag">About</span>
+    </a>
+
+    <!-- 一摞书 → 日记 -->
+    <a href="#diary" class="orbit books" data-angle="-27" data-lift="-0.01">
+      <svg viewBox="0 0 220 210" aria-hidden="true">
+        <defs>
+          <linearGradient id="bkPink" x1="0" x2="1"><stop offset="0" stop-color="#e889ad"/><stop offset=".45" stop-color="#ffc3d7"/><stop offset="1" stop-color="#e17ea4"/></linearGradient>
+          <linearGradient id="bkCream" x1="0" x2="1"><stop offset="0" stop-color="#e7c48e"/><stop offset=".45" stop-color="#fff1d4"/><stop offset="1" stop-color="#dcb57d"/></linearGradient>
+          <linearGradient id="bkLilac" x1="0" x2="1"><stop offset="0" stop-color="#a995e6"/><stop offset=".45" stop-color="#d9cdfb"/><stop offset="1" stop-color="#9c86dd"/></linearGradient>
+          <pattern id="ging" width="10" height="10" patternUnits="userSpaceOnUse">
+            <rect width="10" height="10" fill="#fff8fb"/>
+            <rect width="5" height="10" fill="#f48fb5" opacity=".5"/>
+            <rect width="10" height="5" fill="#f48fb5" opacity=".5"/>
+          </pattern>
+        </defs>
+        <g transform="rotate(-14 60 205)">
+          <rect x="34" y="34" width="48" height="170" rx="9" fill="url(#bkPink)"/>
+          <rect x="34" y="52" width="48" height="5" fill="#ffd977" opacity=".9"/>
+          <rect x="34" y="180" width="48" height="5" fill="#ffd977" opacity=".9"/>
+          <text class="spine" transform="translate(64 100) rotate(-90)">DIARY</text>
+        </g>
+        <g transform="rotate(-4 110 205)">
+          <rect x="86" y="18" width="50" height="186" rx="9" fill="url(#bkCream)"/>
+          <rect x="86" y="36" width="50" height="5" fill="#f59bbb" opacity=".9"/>
+          <rect x="86" y="180" width="50" height="5" fill="#f59bbb" opacity=".9"/>
+          <text class="spine dark" transform="translate(117 92) rotate(-90)">NOTES</text>
+        </g>
+        <g transform="rotate(6 160 205)">
+          <rect x="140" y="40" width="46" height="164" rx="9" fill="url(#bkLilac)"/>
+          <rect x="140" y="58" width="46" height="5" fill="#fff" opacity=".8"/>
+          <rect x="140" y="180" width="46" height="5" fill="#fff" opacity=".8"/>
+          <text class="spine" transform="translate(169 106) rotate(-90)">DREAMS</text>
+        </g>
+        <path d="M28 146Q110 158 194 140V158Q110 176 28 164Z" fill="url(#ging)" stroke="#e77fa6" stroke-width="1.5"/>
+        <g transform="translate(112 154)">
+          <path d="M0 0C-26 -26 -44 -4 -36 10C-28 22 -10 10 0 0Z" fill="url(#ging)" stroke="#e77fa6" stroke-width="1.5"/>
+          <path d="M0 0C26 -26 44 -4 36 10C28 22 10 10 0 0Z" fill="url(#ging)" stroke="#e77fa6" stroke-width="1.5"/>
+          <path d="M-4 4L-16 40L-6 34L0 44Z" fill="url(#ging)" stroke="#e77fa6" stroke-width="1.5"/>
+          <path d="M4 4L16 40L6 34L0 44Z" fill="url(#ging)" stroke="#e77fa6" stroke-width="1.5"/>
+          <circle r="8" fill="#f48fb5"/>
+        </g>
+      </svg>
+      <span class="tag">Diary</span>
+    </a>
+
+    <!-- 星星罐 → 收藏 -->
+    <a href="#collection" class="orbit jar" data-angle="-47" data-lift="-0.01">
+      <svg viewBox="0 0 180 220" aria-hidden="true">
+        <defs>
+          <path id="st" d="M0-11L3-4 10.5-3.4 5-1.4 6.5 8.5 0 4.6-6.5 8.5-5-1.4-10.5-3.4-3-4Z" stroke-linejoin="round" stroke-width="3"/>
+          <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".25" stop-color="#fff" stop-opacity=".2"/><stop offset=".8" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
+          <linearGradient id="lid" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffc2d6"/><stop offset="1" stop-color="#ee86ac"/></linearGradient>
+        </defs>
+        <path d="M44 62H136Q156 70 156 100V186Q156 210 132 210H48Q24 210 24 186V100Q24 70 44 62Z" fill="#fff" opacity=".35"/>
+        <g>
+          <use href="#st" x="54" y="190" fill="#ffd95e" stroke="#ffd95e" transform="rotate(10 54 190)"/>
+          <use href="#st" x="80" y="196" fill="#ffb3cb" stroke="#ffb3cb"/>
+          <use href="#st" x="106" y="190" fill="#c9b5ff" stroke="#c9b5ff" transform="rotate(-12 106 190)"/>
+          <use href="#st" x="130" y="194" fill="#ffd95e" stroke="#ffd95e"/>
+          <use href="#st" x="66" y="168" fill="#9ee3c8" stroke="#9ee3c8" transform="rotate(-20 66 168)"/>
+          <use href="#st" x="94" y="170" fill="#ffd95e" stroke="#ffd95e" transform="rotate(16 94 170)"/>
+          <use href="#st" x="120" y="166" fill="#ff9fbf" stroke="#ff9fbf"/>
+          <use href="#st" x="46" y="160" fill="#ffc98a" stroke="#ffc98a"/>
+          <use href="#st" x="80" y="144" fill="#c9b5ff" stroke="#c9b5ff" transform="rotate(8 80 144)"/>
+          <use href="#st" x="108" y="142" fill="#ffd95e" stroke="#ffd95e"/>
+          <use href="#st" x="134" y="140" fill="#9ee3c8" stroke="#9ee3c8" transform="rotate(-6 134 140)"/>
+          <use href="#st" x="60" y="128" fill="#ffb3cb" stroke="#ffb3cb"/>
+        </g>
+        <path d="M44 62H136Q156 70 156 100V186Q156 210 132 210H48Q24 210 24 186V100Q24 70 44 62Z" fill="url(#glass)" stroke="#fff" stroke-width="3" opacity=".9"/>
+        <path d="M38 104Q36 150 42 184" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".8"/>
+        <rect x="38" y="36" width="104" height="30" rx="10" fill="url(#lid)"/>
+        <rect x="44" y="40" width="92" height="6" rx="3" fill="#fff" opacity=".45"/>
+        <g transform="translate(90 50)">
+          <path d="M0 0C-20 -22 -36 -4 -28 8C-20 16 -8 8 0 0Z" fill="#fff7c9" stroke="#f0c75a" stroke-width="2"/>
+          <path d="M0 0C20 -22 36 -4 28 8C20 16 8 8 0 0Z" fill="#fff7c9" stroke="#f0c75a" stroke-width="2"/>
+          <circle r="6" fill="#ffd95e"/>
+        </g>
+      </svg>
+      <span class="tag">Collection</span>
+    </a>
+
+    <!-- 邮筒 → 来信 -->
+    <a href="#letters" class="orbit mailbox" data-angle="30" data-lift="-0.01">
+      <svg viewBox="0 0 200 230" aria-hidden="true">
+        <defs>
+          <linearGradient id="box" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd2e0"/><stop offset=".6" stop-color="#f7a3c1"/><stop offset="1" stop-color="#e581a7"/></linearGradient>
+          <linearGradient id="post" x1="0" x2="1"><stop offset="0" stop-color="#b98560"/><stop offset=".5" stop-color="#e3b58c"/><stop offset="1" stop-color="#a87451"/></linearGradient>
+        </defs>
+        <rect x="90" y="128" width="20" height="100" rx="5" fill="url(#post)"/>
+        <g transform="rotate(-18 70 40)">
+          <rect x="56" y="14" width="64" height="44" rx="5" fill="#fffaf0" stroke="#e8c9a0" stroke-width="2"/>
+          <path d="M56 18L88 42L120 18" fill="none" stroke="#e8c9a0" stroke-width="2"/>
+          <path d="M88 30c-4-6-12-2-8 4l8 7 8-7c4-6-4-10-8-4z" fill="#f47ea6"/>
+        </g>
+        <path d="M30 136V82Q30 44 74 44H126Q170 44 170 82V136Z" fill="url(#box)"/>
+        <path d="M30 82Q30 44 74 44H126Q170 44 170 82" fill="none" stroke="#fff" stroke-width="4" opacity=".5"/>
+        <rect x="56" y="54" width="70" height="8" rx="4" fill="#b75d84" opacity=".55"/>
+        <rect x="26" y="130" width="148" height="14" rx="7" fill="#e077a0"/>
+        <text x="98" y="110" class="mailtext">MAIL</text>
+        <rect x="170" y="62" width="6" height="58" rx="3" fill="#ffd95e"/>
+        <path d="M176 62H198L190 74L198 86H176Z" fill="#ffd95e"/>
+        <circle cx="173" cy="118" r="6" fill="#f2c94c"/>
+      </svg>
+      <span class="tag">Letters</span>
+    </a>
+
+    <a href="#about" class="scroll-hint">scroll down to explore</a>
+  </header>
+
+  <main>
+    <!-- ===== 关于我 ===== -->
+    <section class="section about" id="about">
+      <div class="sec-head reveal">
+        <span class="script">nice to meet you</span>
+        <h2>About Me</h2>
+      </div>
+      <div class="about-card reveal">
+        <div class="arch">
+          <img src="assets/raw/face-yellow.jpg" alt="Me with yellow hair" />
+        </div>
+        <div class="about-text">
+          <p class="lead">Hi there, I'm Zoe!</p>
+          <p>Welcome to my little moon. By day I work with data in a lab; after hours I collect cute little things, scribble down my thoughts and gaze at the stars.</p>
+          <p>This site will grow slowly, like a moon I color in one dot at a time. Come back and visit anytime!</p>
+          <ul class="profile">
+            <li><b>Based in</b><span>Somewhere on Earth (your city here)</span></li>
+            <li><b>Working on</b><span>Research about genes</span></li>
+            <li><b>Learning</b><span>How to build this website</span></li>
+            <li><b>Mood</b><span>Pink, with a splash of lemon yellow</span></li>
+          </ul>
+          <div class="tags">
+            <span>Cats</span><span>Polka dots</span><span>Stars</span><span>Journaling</span><span>Desserts</span><span>Daydreaming</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 日记 ===== -->
+    <section class="section diary" id="diary">
+      <div class="sec-head reveal">
+        <span class="script">dear diary</span>
+        <h2>Diary</h2>
+        <p class="sec-note">Pick one and read along</p>
+      </div>
+      <div class="filters reveal" id="filters"></div>
+      <div class="posts" id="posts"></div>
+    </section>
+
+    <!-- ===== 收藏 ===== -->
+    <section class="section collection" id="collection">
+      <div class="sec-head reveal">
+        <span class="script">little treasures</span>
+        <h2>Collection</h2>
+        <p class="sec-note">Small things that make me happy</p>
+      </div>
+      <div class="polaroids" id="polaroids"></div>
+    </section>
+
+    <!-- ===== 来信 ===== -->
+    <section class="section letters" id="letters">
+      <div class="sec-head reveal">
+        <span class="script">write to me</span>
+        <h2>Letters</h2>
+        <p class="sec-note">Have something to tell me? Write it here.</p>
+      </div>
+      <form class="paper reveal" id="letterForm">
+        <span class="stamp" aria-hidden="true"><img src="assets/img/me-blonde.png" alt="" /></span>
+        <label for="letterBody">Dear Zoe,</label>
+        <textarea id="letterBody" rows="6" placeholder="Today I wanted to tell you..." required></textarea>
+        <div class="paper-row">
+          <label for="letterName">From</label>
+          <input id="letterName" type="text" placeholder="your name" />
+        </div>
+        <button type="submit" class="send">Send it off</button>
+        <p class="paper-note">This opens your email app so you can send the letter to me</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Zoe's Pink Moon · made with a little pink and lots of stars</p>
+    <a href="#home" class="to-top">Back to the moon ↑</a>
+  </footer>
+
+  <!-- 日记阅读弹窗 -->
+  <div class="reader" id="reader" hidden>
+    <article class="reader-card" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+      <button class="reader-close" id="readerClose" aria-label="Close">×</button>
+      <p class="reader-meta" id="readerMeta"></p>
+      <h3 id="readerTitle"></h3>
+      <div class="reader-body" id="readerBody"></div>
+    </article>
+  </div>
+
+  <script src="js/content.js?v=notitle1"></script>
+  <script src="js/planet.js?v=notitle1"></script>
+  <script src="js/main.js?v=notitle1"></script>
+</body>
+</html>
