@@ -44,6 +44,49 @@ const POSTS = [
       "Thank you to the Baldridge Lab for mentoring me through all of it. ✦",
     ],
   },
+  {
+    date: "Lunar New Year 2026",
+    tag: "Music",
+    title: "Guitar and vocals at the WUCC Year of the Horse Gala",
+    mark: "gala",
+    cover: "assets/img/diary-wucc-horse.jpg",
+    coverPos: "50% 58%",
+    color: "linear-gradient(135deg, #ffc9c9, #ffe7b8)",
+    excerpt: "Playing guitar and singing at WUCC's Spring Festival Gala for the Year of the Horse.",
+    body: [
+      "For the Year of the Horse, I played guitar and sang at WUCC's Spring Festival Gala.",
+      { img: "assets/img/diary-wucc-horse.jpg", alt: "Zoe playing an acoustic guitar and singing into a red microphone on a dark stage", caption: "WUCC Spring Festival Gala · Year of the Horse" },
+    ],
+  },
+  {
+    date: "2025",
+    tag: "Music",
+    title: "Singing “number one girl” at Pl4y 2025",
+    mark: "sing",
+    cover: "assets/img/diary-pl4y-2025.jpg",
+    coverPos: "50% 38%",
+    color: "linear-gradient(135deg, #d6c8ff, #ffd6e7)",
+    excerpt: "My vocal performance at Pl4y 2025: “number one girl” by ROSÉ.",
+    body: [
+      "At Pl4y 2025, I gave a vocal performance of “number one girl” by ROSÉ.",
+      { img: "assets/img/diary-pl4y-2025.jpg", alt: "Zoe singing into a microphone on a stage lit in purple", caption: "Pl4y 2025" },
+      { link: "https://open.spotify.com/search/ROS%C3%89%20number%20one%20girl", text: "♪ “number one girl” by ROSÉ on Spotify" },
+    ],
+  },
+  {
+    date: "Lunar New Year 2025",
+    tag: "Music",
+    title: "Singing at the WUCC Year of the Snake Gala",
+    mark: "gala",
+    cover: "assets/img/diary-wucc-snake.jpg",
+    coverPos: "55% 30%",
+    color: "linear-gradient(135deg, #cfe3ff, #ffe0ec)",
+    excerpt: "On stage at WUCC's Spring Festival Gala for the Year of the Snake.",
+    body: [
+      "For the Year of the Snake, I sang at WUCC's Spring Festival Gala.",
+      { img: "assets/img/diary-wucc-snake.jpg", alt: "Zoe in a light blue dress singing at a microphone stand on stage", caption: "WUCC Spring Festival Gala · Year of the Snake" },
+    ],
+  },
 ];
 
 const TREASURES = [

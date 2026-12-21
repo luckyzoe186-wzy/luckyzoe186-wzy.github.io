@@ -471,7 +471,7 @@ img { max-width: 100%; display: block; }
 .reader-body { background: rgba(255, 253, 248, .92); border-radius: 16px; }
 .reader-body p { margin: 0 0 1em; line-height: 2; }
 .reader-photo { margin: 6px 0 1.4em; }
-.reader-photo img { display: block; width: 100%; border-radius: 18px; box-shadow: 0 10px 26px rgba(120, 50, 90, .18); }
+.reader-photo img { display: block; width: auto; max-width: 100%; max-height: 72vh; margin: 0 auto; border-radius: 18px; box-shadow: 0 10px 26px rgba(120, 50, 90, .18); }
 .reader-photo figcaption { margin-top: 8px; text-align: center; font-size: 13px; color: var(--ink-soft); }
 .reader-link {
   display: inline-flex; align-items: center; gap: 6px;
