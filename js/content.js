@@ -10,46 +10,6 @@
 
 const POSTS = [
   {
-    date: "Dec 20, 2026",
-    tag: "Daily",
-    title: "My little moon is open!",
-    mark: "hello",
-    color: "linear-gradient(135deg, #ffd1e1, #ffe9b8)",
-    excerpt: "I finally made myself a little corner for all the small, scattered things that make me happy.",
-    body: [
-      "(This is a sample post. Replace it with your own words.)",
-      "I've wanted a website of my own for a long time. It didn't need to be fancy, just pink, soft, and the kind of place that makes you smile when you visit.",
-      "So here is my pink polka-dot moon. I live on top of it with my kitty, next to a stack of diaries, a jar of stars and a little mailbox. I'll be writing here bit by bit.",
-      "Thanks for stopping by. If you want to say hi, head over to the mailbox and write me a letter.",
-    ],
-  },
-  {
-    date: "Dec 12, 2026",
-    tag: "Lab",
-    title: "A day spent with data",
-    mark: "lab",
-    color: "linear-gradient(135deg, #d9ccff, #ffd6e7)",
-    excerpt: "A whole day of plotting, and my ROC curves finally look the way I want.",
-    body: [
-      "(Sample post)",
-      "I spent the whole day in the lab wrestling with spreadsheets. This morning's plots were too ugly to look at, but after changing the colors and font sizes in the afternoon, they suddenly looked so much better.",
-      "Research turns out to be a bit like decorating a room: the content is the frame, and the pretty details are what make people want to stay a little longer.",
-    ],
-  },
-  {
-    date: "Nov 28, 2026",
-    tag: "Ramblings",
-    title: "First hot cocoa of winter",
-    mark: "cocoa",
-    color: "linear-gradient(135deg, #ffe0c2, #ffc4d6)",
-    excerpt: "Two marshmallows, slowly melting away. Today was a good day.",
-    body: [
-      "(Sample post)",
-      "The weather turned cold all of a sudden, so I stopped by a café for my first hot cocoa of the year.",
-      "The marshmallows melted little by little, like clouds falling into a chocolate lake. I took a photo and decided to keep it in my jar of stars.",
-    ],
-  },
-  {
     date: "Nov 20, 2026",
     tag: "Music",
     title: "Singing “To My Youth” at Pl4y",
@@ -82,19 +42,6 @@ const POSTS = [
       "I used those functional scores to build histograms, ROC curves and Sankey diagrams. The scores line up with what is already known clinically, hold their own against leading computational predictors, and can help move uncertain variants toward benign or pathogenic.",
       "Next, I'll use the All of Us Research Program to see whether people who carry these variants show different traits.",
       "Thank you to the Baldridge Lab for mentoring me through all of it. ✦",
-    ],
-  },
-  {
-    date: "Nov 3, 2026",
-    tag: "Reading",
-    title: "What I'm reading lately",
-    mark: "read",
-    color: "linear-gradient(135deg, #c8f0de, #fff3b8)",
-    excerpt: "A few pages before bed: the quietest part of my day.",
-    body: [
-      "(Sample post)",
-      "Lately I read a few pages every night before bed. I'm not trying to read fast; whenever I find a line I love, I copy it into my journal.",
-      "Maybe I'll start writing little book notes here.",
     ],
   },
 ];
