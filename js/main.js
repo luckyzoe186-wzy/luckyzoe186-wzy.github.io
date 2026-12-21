@@ -47,8 +47,9 @@
     if (typeof b === "string") return `<p>${esc(b)}</p>`;
     if (b.img)
       return `<figure class="reader-photo"><img src="${esc(safeUrl(b.img))}" alt="${esc(b.alt || "")}" loading="lazy">${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
+    if (b.list) return `<ul class="reader-list">${b.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
     if (b.link)
-      return `<p><a class="reader-link${/spotify\.com/.test(b.link) ? " spotify" : ""}" href="${esc(safeUrl(b.link))}" target="_blank" rel="noopener">${esc(b.text || b.link)}</a></p>`;
+      return `<p><a class="reader-link${/spotify\.com/.test(b.link) ? " spotify" : /youtube\.com|youtu\.be/.test(b.link) ? " youtube" : ""}" href="${esc(safeUrl(b.link))}" target="_blank" rel="noopener">${esc(b.text || b.link)}</a></p>`;
     return "";
   }
 
@@ -58,14 +59,17 @@
     const card = e.target.closest(".post");
     if (!card) return;
     const p = POSTS[+card.dataset.i];
-    document.getElementById("readerMeta").textContent = `${p.date} · ${p.tag}`;
-    document.getElementById("readerTitle").textContent = p.title;
-    document.getElementById("readerBody").innerHTML = p.body.map(renderBlock).join("");
-    lastFocus = card;
+    openReader(`${p.date} · ${p.tag}`, p.title, p.body, card);
+  });
+  function openReader(meta, title, body, from) {
+    document.getElementById("readerMeta").textContent = meta;
+    document.getElementById("readerTitle").textContent = title;
+    document.getElementById("readerBody").innerHTML = body.map(renderBlock).join("");
+    lastFocus = from;
     reader.hidden = false;
     document.body.style.overflow = "hidden";
     document.getElementById("readerClose").focus();
-  });
+  }
   function closeReader() {
     reader.hidden = true;
     document.body.style.overflow = "";
@@ -77,14 +81,24 @@
 
   /* ---------- 收藏 ---------- */
   const rots = [-3, 2.5, -1.5, 3, -2.5, 1.5];
-  document.getElementById("polaroids").innerHTML = TREASURES.map(
-    (t, i) => `
-    <figure class="polaroid reveal" style="--r:${rots[i % rots.length]}deg;${t.tape ? `--tape:${t.tape}` : ""}">
+  const polEl = document.getElementById("polaroids");
+  polEl.innerHTML = TREASURES.map((t, i) => {
+    const tag = t.body ? "button" : "figure";
+    return `
+    <${tag} ${t.body ? `type="button" data-t="${i}" ` : ""}class="polaroid reveal${t.body ? " clickable" : ""}" style="--r:${rots[i % rots.length]}deg;${t.tape ? `--tape:${t.tape}` : ""}">
       <div class="pic" style="--bg:${t.bg}">${t.photo ? `<img src="${esc(t.photo)}" alt="${esc(t.title)}">` : t.img ? `<img src="${esc(t.img)}" alt="${esc(t.title)}" style="object-fit:contain;padding:10px">` : `<span>${esc(t.word || "")}</span>`}</div>
       <h4>${esc(t.title)}</h4>
       <p>${esc(t.note)}</p>
-    </figure>`
-  ).join("");
+      ${t.body ? `<span class="more">Open →</span>` : ""}
+    </${tag}>`;
+  }).join("");
+  // 收藏卡片：有 body 的点开看详情（和日记共用阅读弹窗）
+  polEl.addEventListener("click", (e) => {
+    const card = e.target.closest(".polaroid.clickable");
+    if (!card) return;
+    const t = TREASURES[+card.dataset.t];
+    openReader("Collection", t.title, t.body, card);
+  });
 
   /* ---------- 来信 ---------- */
   document.getElementById("letterForm").addEventListener("submit", (e) => {

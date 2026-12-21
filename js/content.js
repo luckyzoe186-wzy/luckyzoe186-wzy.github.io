@@ -6,6 +6,7 @@
    - 放链接：{ link: "https://...", text: "显示的文字" }
    - 卡片封面换成照片：cover: "assets/img/xx.jpg"（coverPos 调位置）
    - 收藏：改 TREASURES。photo = 铺满的照片，img = 留白居中的小图，都填 assets/ 里的路径
+   - 收藏卡片加 body: [...] 就能点开看详情（写法和日记正文一样，还能用 { list: ["a", "b"] } 列清单）
    ========================================================= */
 
 const POSTS = [
@@ -110,10 +111,35 @@ const POSTS = [
 ];
 
 const TREASURES = [
-  { title: "On repeat", note: "The song I can't stop playing", bg: "linear-gradient(135deg,#ffc6da,#ffe6a8)", word: "music", tape: "rgba(203,184,246,.8)" },
-  { title: "Now reading", note: "Ten pages before bed", bg: "linear-gradient(135deg,#d6c8ff,#ffd9e6)", word: "books" },
+  {
+    title: "On repeat",
+    note: "“Hong Kong” by The Weeknd feat. 王菲",
+    bg: "linear-gradient(135deg,#ffc6da,#ffe6a8)", word: "music", tape: "rgba(203,184,246,.8)",
+    body: [
+      "The song I can't stop playing right now: “Hong Kong” by The Weeknd, featuring 王菲 (Faye Wong). It samples her 1993 ballad “季候風” (Monsoon).",
+      { link: "https://www.youtube.com/results?search_query=The+Weeknd+Hong+Kong+Official+Music+Video", text: "▶ Watch the official music video on YouTube" },
+    ],
+  },
   { title: "My kitty", note: "So soft and squishy to hug", bg: "linear-gradient(135deg,#fff,#ffe1ec)", img: "assets/img/me-blonde.png", tape: "rgba(168,230,207,.8)" },
-  { title: "Places to go", note: "Someday I'll see the northern lights", bg: "linear-gradient(135deg,#b8e8ff,#e5d4ff)", word: "travel" },
-  { title: "Dessert map", note: "The best little cakes nearby", bg: "linear-gradient(135deg,#ffe0c2,#ffb8cf)", word: "sweets", tape: "rgba(255,182,206,.8)" },
+  {
+    title: "Places to go",
+    note: "Next stop: Beijing, my hometown",
+    bg: "linear-gradient(135deg,#b8e8ff,#e5d4ff)", word: "travel",
+    body: [
+      "Coming up next: a trip home to Beijing, China, my hometown. ✦",
+      "Places on my list:",
+      { list: ["New York", "Iceland (St. Louis is getting a nonstop flight to Reykjavík!)", "Hokkaido, Japan", "Hong Kong"] },
+      { link: "https://www.stlpr.org/economy-business/2026-10-07/st-louis-nonstop-flight-icelandair-service", text: "✈ St. Louis → Iceland nonstop (St. Louis Public Radio)" },
+    ],
+  },
+  {
+    title: "Dessert map",
+    note: "La Bonne Bouchée Patisserie & Cafe",
+    bg: "linear-gradient(135deg,#ffe0c2,#ffb8cf)", word: "sweets", tape: "rgba(255,182,206,.8)",
+    body: [
+      "My favorite spot for little cakes: La Bonne Bouchée Patisserie & Cafe, a French bakery and café in Creve Coeur, St. Louis.",
+      { link: "https://www.google.com/maps/search/?api=1&query=La+Bonne+Bouch%C3%A9e+Patisserie+Cafe+12344+Olive+Blvd+Creve+Coeur+MO", text: "📍 Find it on Google Maps" },
+    ],
+  },
   { title: "Favorite colors", note: "Lemon yellow × cherry-blossom pink", bg: "#fff6c4", photo: "assets/raw/swirl-yellow.jpg" },
 ];

@@ -482,6 +482,9 @@ img { max-width: 100%; display: block; }
   transition: transform .2s;
 }
 .reader-link:hover { transform: translateY(-2px); }
+.reader-link.youtube { background: #ff3b3b; box-shadow: 0 6px 16px rgba(255, 59, 59, .28); }
+.reader-list { margin: 0 0 1.2em; padding-left: 1.3em; line-height: 2; }
+.reader-list li::marker { content: "✦  "; color: var(--pink-deep); }
 .reader-link.spotify { background: #1db954; box-shadow: 0 6px 16px rgba(29, 185, 84, .3); }
 .reader-close {
   position: absolute; top: 14px; right: 16px;
@@ -545,6 +548,8 @@ img { max-width: 100%; display: block; }
 .polaroid .pic span { font-family: var(--script-font); font-size: 34px; color: rgba(255, 255, 255, .95); text-shadow: 0 2px 10px rgba(0,0,0,.08); }
 .polaroid h4 { margin: 12px 0 2px; font-family: var(--display-font); font-style: italic; font-weight: 500; font-size: 24px; line-height: 1.2; }
 .polaroid p { margin: 0; font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+.polaroid.clickable { display: flex; flex-direction: column; justify-content: flex-start; width: 100%; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.polaroid .more { display: inline-block; margin-top: 6px; font-size: 13px; color: var(--pink-deep); }
 
 /* ---------- 来信 ---------- */
 .letters {
