@@ -281,20 +281,56 @@
     setTimeout(() => s.remove(), 1500);
   }
 
-  /* ---------- 点我：跳进月亮里（场景在 moonwalk.js） ---------- */
+  /* ---------- 开场：她在发呆做梦 → 举着星星飞去月亮上的小村子（场景在 moonwalk.js） ---------- */
   const bubble = document.getElementById("bubble");
-  let bubbleTimer;
+  const skipBtn = document.getElementById("skipIntro");
+  const TAP_TEXT = "Tap me to visit my moon village!";
+  const DREAMS = ["Could I pick a star? ✦", "What if I flew to the moon…", "Let's go!"];
+  let bubbleTimer, dreaming = false, dreamTimers = [];
+  const say = (text) => {
+    bubble.classList.remove("show");
+    dreamTimers.push(setTimeout(() => {
+      bubble.textContent = text;
+      bubble.classList.add("think", "show");
+    }, 260));
+  };
   const showBubble = (ms) => {
+    if (dreaming) return;
+    bubble.textContent = TAP_TEXT;
+    bubble.classList.remove("think");
     bubble.classList.add("show");
     clearTimeout(bubbleTimer);
     bubbleTimer = setTimeout(() => bubble.classList.remove("show"), ms);
   };
-  me.addEventListener("click", () => {
-    bubble.classList.remove("show");
+  function stopDream() {
+    dreamTimers.forEach(clearTimeout);
+    dreamTimers = [];
+    dreaming = false;
+    skipBtn.hidden = true;
+    bubble.classList.remove("show", "think");
+  }
+  function go() {
+    stopDream();
     if (window.MoonWalk) window.MoonWalk.enter();
-  });
+  }
+  function dream() {
+    dreaming = true;
+    skipBtn.hidden = false;
+    DREAMS.forEach((t, i) => dreamTimers.push(setTimeout(() => say(t), 700 + i * 2500)));
+    dreamTimers.push(setTimeout(go, 700 + (DREAMS.length - 1) * 2500 + 1300));
+  }
+  me.addEventListener("click", go);
+  skipBtn.addEventListener("click", go);
   me.addEventListener("pointerenter", () => showBubble(2400));
-  setTimeout(() => showBubble(3600), 1200);
+  items.forEach((a) => a.addEventListener("click", stopDream)); // 想先看看小物件，就不自动飞走了
+  window.addEventListener("moon-exit", () => setTimeout(() => showBubble(3200), 300));
+  if (reduceMotion) setTimeout(() => showBubble(3600), 1200);
+  else if (!document.hidden) dream();
+  else document.addEventListener("visibilitychange", function wake() {
+    if (document.hidden) return;
+    document.removeEventListener("visibilitychange", wake);
+    dream();
+  });
 
   /* ---------- 动画循环 ---------- */
   let visible = true, last = performance.now();
