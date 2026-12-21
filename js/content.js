@@ -141,7 +141,6 @@ const TREASURES = [
       { link: "https://www.google.com/maps/search/?api=1&query=La+Bonne+Bouch%C3%A9e+Patisserie+Cafe+12344+Olive+Blvd+Creve+Coeur+MO", text: "📍 Find it on Google Maps" },
     ],
   },
-  { title: "Favorite colors", note: "Lemon yellow × cherry-blossom pink", bg: "#fff6c4", photo: "assets/raw/swirl-yellow.jpg" },
   {
     title: "Zoe in amino acids",
     note: "My name, spelled as a tiny peptide",
