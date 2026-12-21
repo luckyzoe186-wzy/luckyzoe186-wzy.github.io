@@ -28,7 +28,7 @@
       .map(
         (p) => `
       <button type="button" class="post reveal" data-i="${p.i}">
-        <div class="post-cover" style="--bg:${p.color}" data-mark="${esc(p.mark || "")}"></div>
+        <div class="post-cover${p.cover ? " photo" : ""}" style="--bg:${p.color}" data-mark="${esc(p.cover ? "" : p.mark || "")}">${p.cover ? `<img src="${esc(p.cover)}" alt="" loading="lazy" style="object-position:${esc(p.coverPos || "50% 50%")}">` : ""}</div>
         <div class="post-body">
           <div class="post-meta"><span>${esc(p.date)}</span><span class="chip">${esc(p.tag)}</span></div>
           <h3>${esc(p.title)}</h3>
@@ -41,6 +41,17 @@
     observeReveals();
   }
 
+  // 正文块：文字 / 照片 / 链接
+  const safeUrl = (u) => (/^(https?:|mailto:|assets\/)/.test(u) ? u : "#");
+  function renderBlock(b) {
+    if (typeof b === "string") return `<p>${esc(b)}</p>`;
+    if (b.img)
+      return `<figure class="reader-photo"><img src="${esc(safeUrl(b.img))}" alt="${esc(b.alt || "")}" loading="lazy">${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
+    if (b.link)
+      return `<p><a class="reader-link" href="${esc(safeUrl(b.link))}" target="_blank" rel="noopener">${esc(b.text || b.link)}</a></p>`;
+    return "";
+  }
+
   const reader = document.getElementById("reader");
   let lastFocus = null;
   postsEl.addEventListener("click", (e) => {
@@ -49,7 +60,7 @@
     const p = POSTS[+card.dataset.i];
     document.getElementById("readerMeta").textContent = `${p.date} · ${p.tag}`;
     document.getElementById("readerTitle").textContent = p.title;
-    document.getElementById("readerBody").innerHTML = p.body.map((t) => `<p>${esc(t)}</p>`).join("");
+    document.getElementById("readerBody").innerHTML = p.body.map(renderBlock).join("");
     lastFocus = card;
     reader.hidden = false;
     document.body.style.overflow = "hidden";
