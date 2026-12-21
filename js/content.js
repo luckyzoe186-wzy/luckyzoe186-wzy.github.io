@@ -10,6 +10,26 @@
 
 const POSTS = [
   {
+    date: "Dec 2026",
+    tag: "Projects",
+    title: "Side project: ClinVar Variant Explorer",
+    mark: "code",
+    cover: "assets/img/diary-clinvar-explorer.jpg",
+    coverPos: "50% 0%",
+    color: "linear-gradient(135deg, #d9ccff, #cfe3ff)",
+    excerpt: "An interactive explorer for ClinVar variants in the 84 ACMG SF v3.3 genes, built to practice working with variant data and visualization.",
+    body: [
+      "I built a side project to practice working with variant data and visualization: an interactive ClinVar Variant Explorer.",
+      { link: "https://luckyzoe186-wzy.github.io/clinvar-variant-explorer/", text: "✦ Try the explorer" },
+      { link: "https://github.com/luckyzoe186-wzy/clinvar-variant-explorer", text: "View the code on GitHub" },
+      { img: "assets/img/diary-clinvar-explorer.jpg", alt: "Screenshot of the ClinVar Variant Explorer showing FBN1 variant counts and a plot of variants along the protein", caption: "FBN1 in the explorer" },
+      "For any of the 84 ACMG SF v3.3 genes, it shows where ClinVar variants fall along the protein relative to UniProt domains, split by classification. It also shows how classification depends on variant consequence (missense, nonsense, splice and so on), the review status (star level) behind each classification and when variants were last evaluated. There is a filterable variant table with links back to ClinVar.",
+      "For five genes (BRCA1, TP53, FBN1, MYH7 and LDLR), I also compared AlphaMissense scores with ClinVar labels using a Mann-Whitney U test, a confusion matrix at the published thresholds, and a calibration plot. AlphaMissense separated P/LP from B/LB variants well (AUC 0.92–0.99). This is partly circular, though, because its thresholds were tuned on ClinVar. Between 11% and 54% of VUS in these genes score above the likely-pathogenic threshold.",
+      "The project uses only public data (ClinVar, UniProt and AlphaMissense) and none of the lab's data. It is meant for learning only, not for clinical use. I built it in Python (pandas, Plotly), with unit tests for the data-cleaning steps.",
+      "I'd love to hear feedback, especially on whether the analyses are framed well, or on questions you think would be more useful to explore.",
+    ],
+  },
+  {
     date: "Nov 20, 2026",
     tag: "Music",
     title: "Singing “To My Youth” at Pl4y",

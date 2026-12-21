@@ -48,7 +48,7 @@
     if (b.img)
       return `<figure class="reader-photo"><img src="${esc(safeUrl(b.img))}" alt="${esc(b.alt || "")}" loading="lazy">${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
     if (b.link)
-      return `<p><a class="reader-link" href="${esc(safeUrl(b.link))}" target="_blank" rel="noopener">${esc(b.text || b.link)}</a></p>`;
+      return `<p><a class="reader-link${/spotify\.com/.test(b.link) ? " spotify" : ""}" href="${esc(safeUrl(b.link))}" target="_blank" rel="noopener">${esc(b.text || b.link)}</a></p>`;
     return "";
   }
 

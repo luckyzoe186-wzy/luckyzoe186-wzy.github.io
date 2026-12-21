@@ -476,11 +476,13 @@ img { max-width: 100%; display: block; }
 .reader-link {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 8px 18px; border-radius: 999px;
-  background: #1db954; color: #fff; text-decoration: none; font-weight: 600; font-size: 15px;
-  box-shadow: 0 6px 16px rgba(29, 185, 84, .3);
+  background: var(--pink-deep); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px;
+  box-shadow: 0 6px 16px rgba(231, 112, 157, .3);
+  margin: 0 8px 4px 0;
   transition: transform .2s;
 }
 .reader-link:hover { transform: translateY(-2px); }
+.reader-link.spotify { background: #1db954; box-shadow: 0 6px 16px rgba(29, 185, 84, .3); }
 .reader-close {
   position: absolute; top: 14px; right: 16px;
   width: 38px; height: 38px;
