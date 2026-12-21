@@ -114,7 +114,7 @@ const TREASURES = [
   {
     title: "On repeat",
     note: "“Hong Kong” by The Weeknd feat. 王菲",
-    bg: "linear-gradient(135deg,#ffc6da,#ffe6a8)", word: "music", tape: "rgba(203,184,246,.8)",
+    bg: "linear-gradient(135deg,#ffc6da,#ffe6a8)", photo: "assets/img/col/music.svg", tape: "rgba(203,184,246,.8)",
     body: [
       "The song I can't stop playing right now: “Hong Kong” by The Weeknd, featuring 王菲 (Faye Wong). It samples her 1993 ballad “季候風” (Monsoon).",
       { link: "https://www.youtube.com/results?search_query=The+Weeknd+Hong+Kong+Official+Music+Video", text: "▶ Watch the official music video on YouTube" },
@@ -124,7 +124,7 @@ const TREASURES = [
   {
     title: "Places to go",
     note: "Next stop: Beijing, my hometown",
-    bg: "linear-gradient(135deg,#b8e8ff,#e5d4ff)", word: "travel",
+    bg: "linear-gradient(135deg,#b8e8ff,#e5d4ff)", photo: "assets/img/col/travel.svg",
     body: [
       "Coming up next: a trip home to Beijing, China, my hometown. ✦",
       "Places on my list:",
@@ -135,11 +135,42 @@ const TREASURES = [
   {
     title: "Dessert map",
     note: "La Bonne Bouchée Patisserie & Cafe",
-    bg: "linear-gradient(135deg,#ffe0c2,#ffb8cf)", word: "sweets", tape: "rgba(255,182,206,.8)",
+    bg: "linear-gradient(135deg,#ffe0c2,#ffb8cf)", photo: "assets/img/col/sweets.svg", tape: "rgba(255,182,206,.8)",
     body: [
       "My favorite spot for little cakes: La Bonne Bouchée Patisserie & Cafe, a French bakery and café in Creve Coeur, St. Louis.",
       { link: "https://www.google.com/maps/search/?api=1&query=La+Bonne+Bouch%C3%A9e+Patisserie+Cafe+12344+Olive+Blvd+Creve+Coeur+MO", text: "📍 Find it on Google Maps" },
     ],
   },
   { title: "Favorite colors", note: "Lemon yellow × cherry-blossom pink", bg: "#fff6c4", photo: "assets/raw/swirl-yellow.jpg" },
+  {
+    title: "Zoe in amino acids",
+    note: "My name, spelled as a tiny peptide",
+    bg: "linear-gradient(135deg,#d4f5e6,#e6dcff)", photo: "assets/img/col/amino.svg", tape: "rgba(203,184,246,.8)",
+    body: [
+      "Proteins are written with one-letter codes for their amino acids, and it turns out every letter of my name is one of them!",
+      { list: ["Z: Glx, which stands for glutamic acid or glutamine when you can't tell which", "O: pyrrolysine, the rare “22nd amino acid”", "E: glutamic acid (glutamate)"] },
+      "So Z-O-E is a perfectly good little peptide. ✦",
+    ],
+  },
+  {
+    title: "Protein of the year: GLI2",
+    note: "The zinc-finger protein I study",
+    bg: "linear-gradient(135deg,#d9ccff,#ffd6e7)", photo: "assets/img/col/gli2.svg", tape: "rgba(255,182,206,.8)",
+    body: [
+      "GLI2 is a transcription factor in the Sonic Hedgehog signaling pathway, which helps shape the brain, spinal cord, face and limbs. It grabs DNA with its zinc fingers and switches target genes on.",
+      "It's the protein behind my research project in the Baldridge Lab. You can spin its predicted 3D structure around in AlphaFold:",
+      { link: "https://alphafold.ebi.ac.uk/entry/P10070", text: "✦ GLI2 in 3D (AlphaFold)" },
+      { link: "https://www.uniprot.org/uniprotkb/P10070/entry", text: "GLI2 on UniProt" },
+    ],
+  },
+  {
+    title: "My toolbox",
+    note: "What I reach for when working with data",
+    bg: "linear-gradient(135deg,#fff3c4,#ffd1e1)", photo: "assets/img/col/toolbox.svg", tape: "rgba(168,230,207,.8)",
+    body: [
+      "The tools I use most for data science and research:",
+      { list: ["R and RStudio, for stats and plots", "Python, with pandas, NumPy and Plotly", "Git and GitHub, to keep track of my code", "The All of Us Researcher Workbench, for my lab project"] },
+      "And always a warm drink nearby. ☕",
+    ],
+  },
 ];
